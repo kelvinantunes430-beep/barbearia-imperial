@@ -4,6 +4,21 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img, svg, iframe {
+    max-width: 100%;
+}
+
+
 :root,
 [data-theme="dark"] {
     color-scheme: dark;
@@ -1103,5 +1118,38 @@ svg.logo-icon {
 
     .time-slots {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .header .container,
+    .header-content {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo-img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .logo-text {
+        font-size: 1rem;
+    }
+
+    .nav-menu {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .hero-grid,
+    .services-grid,
+    .plans-grid,
+    .booking-grid,
+    .location-grid,
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
     }
 }
