@@ -14,9 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         htmlElement.setAttribute('data-theme', tema);
         try {
             localStorage.setItem('temaBarbearia', tema);
-        } catch (err) {
-            // Ignora erro caso armazenamento local esteja bloqueado
-        }
+        } catch (err) {}
 
         if (tema === 'light') {
             if (themeIconMobile) themeIconMobile.textContent = '☀️';
@@ -234,9 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function salvarAgendamentos() {
         try {
             localStorage.setItem('agendamentosImperial', JSON.stringify(agendamentos));
-        } catch (err) {
-            // Ignora erro de armazenamento
-        }
+        } catch (err) {}
     }
 
     function escapeHTML(texto) {
@@ -348,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (whatsappLink) {
-                whatsappLink.href = `https://wa.me/5511999999999?text=${encodeURIComponent(mensagemTexto)}`;
+                whatsappLink.href = `https://wa.me/5511982109865?text=${encodeURIComponent(mensagemTexto)}`;
             }
 
             if (confirmModal) {
