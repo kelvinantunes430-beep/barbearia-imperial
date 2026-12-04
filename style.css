@@ -1176,3 +1176,80 @@ svg.logo-icon {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+/* ==========================================================================
+   OTIMIZAÇÕES ESPECÍFICAS PARA IOS & ANDROID (SAFE AREAS, TOQUE E VIEWPORT)
+   ========================================================================== */
+@supports (padding: max(0px)) {
+    .header {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    .footer {
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+    .nav-menu {
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+}
+
+/* Evita zoom automático no Safari iOS ao focar inputs (font-size >= 16px) e melhora toque */
+@media (max-width: 768px) {
+    .form-control,
+    select.form-control,
+    input.form-control {
+        font-size: 16px !important;
+        min-height: 46px;
+    }
+
+    .btn,
+    .time-btn,
+    .filter-btn,
+    .theme-toggle,
+    .mobile-toggle,
+    .btn-remove {
+        min-height: 44px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-link {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* Telas muito pequenas (iPhone SE / Android compactos <= 380px) */
+@media (max-width: 380px) {
+    .logo-text {
+        font-size: 0.84rem;
+    }
+
+    .logo-img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .section-title,
+    .about-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .service-meta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .service-meta .btn {
+        width: 100%;
+    }
+}
